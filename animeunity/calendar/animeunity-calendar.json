@@ -1,0 +1,30 @@
+{
+  "id": "animeunity-calendar-it",
+  "name": "Palinsesto AnimeUnity (IT)",
+  "description": "Prossimi sette giorni di AnimeUnity su telefono e PC, con lista AniList, filtri ITA e SUB e conto alla rovescia.",
+  "version": "1.0.0",
+  "manifestURI": "https://raw.githubusercontent.com/Kijiiin/estensioni-yoru/refs/heads/main/animeunity/calendar/animeunity-calendar.json",
+  "payloadURI": "https://raw.githubusercontent.com/Kijiiin/estensioni-yoru/refs/heads/main/animeunity/calendar/animeunity-calendar.ts",
+  "author": "Kijiiin",
+  "icon": "https://animeunity.cv/icon/favicon-32x32.png",
+  "type": "plugin",
+  "language": "typescript",
+  "lang": "it",
+  "plugin": {
+    "version": "1",
+    "permissions": {
+      "scopes": [
+        "anilist",
+        "storage"
+      ],
+      "allow": {
+        "networkAccess": {
+          "allowedDomains": [
+            "animeunity.cv",
+            "animeunity.cx"
+          ]
+        }
+      }
+    }
+  }
+}
