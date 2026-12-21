@@ -1,0 +1,12 @@
+{
+  "id": "animeunity-it-local",
+  "name": "AnimeUnity (IT)",
+  "description": "AnimeUnity.cv per Seanime. Ricerca per ID AniList, episodi SUB e ITA, due sorgenti HLS e MP4.",
+  "manifestURI": "https://raw.githubusercontent.com/Kijiiin/estensioni-yoru/refs/heads/main/animeunity/animeunity-it.json",
+  "version": "1.0.0",
+  "author": "Kijiiin",
+  "type": "onlinestream-provider",
+  "language": "typescript",
+  "lang": "it",
+  "payloadURI": "https://raw.githubusercontent.com/Kijiiin/estensioni-yoru/refs/heads/main/animeunity/animeunity-it.ts"
+}
