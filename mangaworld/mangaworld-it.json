@@ -1,0 +1,12 @@
+{
+  "id": "mangaworld-it",
+  "name": "MangaWorld (IT)",
+  "description": "Manga in italiano da MangaWorld.me",
+  "author": "Kijiiin",
+  "version": "1.0.0",
+  "type": "manga-provider",
+  "language": "typescript",
+  "lang": "it",
+  "manifestURI": "https://raw.githubusercontent.com/Kijiiin/estensioni-yoru/refs/heads/main/mangaworld/mangaworld-it.json",
+  "payloadURI": "https://raw.githubusercontent.com/Kijiiin/estensioni-yoru/refs/heads/main/mangaworld/mangaworld-it.ts"
+}
