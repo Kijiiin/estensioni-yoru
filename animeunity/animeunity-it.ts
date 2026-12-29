@@ -39,7 +39,12 @@ class Provider {
 
     private async read(url: string, headers: HeadersAU, label: string): Promise<string> {
         try {
-            const response = await fetch(url, { headers, timeout: 15 });
+            const response = await fetch(url, {
+                headers, timeout: 15,
+                // VixCloud rejects the default impersonating transport. Use plain HTTPS.
+                noCloudflareBypass: label === "Lettore VixCloud"
+            });
+            if (response.status === 403 && label === "Lettore VixCloud") throw "Accesso al lettore esterno rifiutato (HTTP 403). YORU_PLAYER_HTTP_403";
             if (!response.ok) throw label + " (HTTP " + response.status + ").";
             return await response.text();
         } catch (e) {
@@ -410,6 +415,7 @@ class Provider {
         // Seanime interroga i server in sequenza. Riusa la stessa pagina solo per
         // le alternative, mentre il primo server e i refresh ripartono dalla fonte.
         if (!fresh) {
+            if (this.recall<boolean>("denied", key, 10000)) throw "Accesso al lettore esterno rifiutato (HTTP 403). YORU_PLAYER_HTTP_403";
             const cached = this.recall<Player>("player", key, 10000);
             if (cached) return cached;
         }
@@ -425,7 +431,15 @@ class Provider {
             throw "Serie diversa da quella richiesta.";
         const embed = this.playerUrl(props?.embedUrl || "", "embed");
         if (!embed) throw "Lettore VixCloud non disponibile.";
-        const html = await this.read(embed, this.headers(url), "Lettore VixCloud");
+        let html: string;
+        try {
+            html = await this.read(embed, this.headers(url), "Lettore VixCloud");
+        } catch (error) {
+            if (typeof error === "string" && error.endsWith("YORU_PLAYER_HTTP_403"))
+                this.remember("denied", key, true);
+            throw error;
+        }
+        this.remember("denied", key, false);
         const player = this.parsePlayer(html, embed);
         this.remember("player", key, player);
         return player;
@@ -437,7 +451,7 @@ class Provider {
     }
 
     private async checkMp4(url: string, headers: HeadersAU): Promise<void> {
-        const head = await fetch(url, { method: "HEAD", headers, timeout: 7 });
+        const head = await fetch(url, { method: "HEAD", headers, timeout: 7, noCloudflareBypass: true });
         if (head.status === 405 || head.status === 501) return;
         if (!head.ok) throw "MP4 HTTP " + head.status;
         if (/text\/html/i.test(this.header(head.headers, "Content-Type"))) throw "Risposta MP4 non valida.";
@@ -445,7 +459,7 @@ class Provider {
         // dichiara di supportare intervalli e senza seguire reindirizzamenti.
         if (this.header(head.headers, "Accept-Ranges").toLowerCase() !== "bytes") return;
         const sample = await fetch(url, {
-            headers: { ...headers, Range: "bytes=0-31" }, redirect: "manual", timeout: 4
+            headers: { ...headers, Range: "bytes=0-31" }, redirect: "manual", timeout: 4, noCloudflareBypass: true
         });
         if (sample.status !== 206) throw "Intervallo MP4 non disponibile (HTTP " + sample.status + ").";
         const range = this.header(sample.headers, "Content-Range");
@@ -466,7 +480,7 @@ class Provider {
             if (mp4) {
                 await this.checkMp4(url, headers);
             } else {
-                const probe = await fetch(url, { headers, timeout: 9 });
+                const probe = await fetch(url, { headers, timeout: 9, noCloudflareBypass: true });
                 const retryAfter = this.header(probe.headers, "Retry-After");
                 if (!attempt && [502, 503, 504].includes(probe.status) && !retryAfter) {
                     player = await this.player(ep, true);

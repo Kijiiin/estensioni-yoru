@@ -3,7 +3,7 @@
   "name": "AnimeUnity (IT)",
   "description": "AnimeUnity.cv per Seanime. Ricerca per ID AniList, episodi SUB e ITA, due sorgenti HLS e MP4.",
   "manifestURI": "https://raw.githubusercontent.com/Kijiiin/estensioni-yoru/refs/heads/main/animeunity/animeunity-it.json",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "author": "Kijiiin",
   "type": "onlinestream-provider",
   "language": "typescript",
